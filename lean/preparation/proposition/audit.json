@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For q=0 the empty sum of differences is zero, which conflicts with the strict positive-sum premise and makes the effective q at least one.",
+      "clause": "real-parameter-lists",
+      "conclusion": "Every pair of admissible parameter lists is covered by the same strict upper inequality at the argument −x.",
+      "definitions": "Functions from Fin q to ℝ model the lists in equation (1). Lean indices start at zero and the paper numbers the same q positions from one.",
+      "dependencies": "The representation uses Lean natural numbers, the finite index type Fin q, and Mathlib real arithmetic and finite sums.",
+      "hypotheses": "Both lists consist of positive real entries. The common Fin q type enforces their equal length and permits an individual b_i to be smaller than a_i.",
+      "nonvacuity": "The fixed upstream witness uses q=2 with a=(2,2) and b=(3/2,3). It has positive entries and satisfies the positive-sum condition.",
+      "quantifiers": "The universal binders range over natural q, two common-length real lists and the real scalars σ and x. Each Fin q index is subject to both positivity requirements.",
+      "scope_and_credit": "The parameter notation comes from Karp and Sitnik’s equation (1). The frozen claim specializes the real-argument use of their hypergeometric function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth term is one by the empty rising factorial convention and 0!=1. The frozen claim evaluates the function at −x with 0<x<1.",
+      "clause": "hypergeometric-series",
+      "conclusion": "The frozen hyper function is the real infinite sum of the series in equation (1), with σ as the extra upper parameter.",
+      "definitions": "The rising factorial is the evaluation of ascPochhammer. The summand multiplies the two-list Pochhammer ratio by the σ factor and z^n, with denominator n!. The companion K in the excerpt is reviewed in the Gamma product clause.",
+      "dependencies": "The definitions use Mathlib ascPochhammer and factorial for the terms, finite products for the ratio and tsum for the real sum.",
+      "hypotheses": "Positive b_i make every rising factorial in the denominator nonzero. The target explicitly assumes the sequence of summands at z=−x is summable.",
+      "nonvacuity": "The fixed witness lies at z=−1/2, within the series disk. UpperResult.witness_summable supplies convergence for this parameter tuple.",
+      "quantifiers": "The order n ranges over natural numbers from zero and each Pochhammer product ranges over the common finite list of q entries.",
+      "scope_and_credit": "Equation (1) and its following paragraph are Karp and Sitnik’s definition and convergence statement. The frozen formalization takes its real series form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pole in a Gamma factor yields zero in its Lean value, and division by zero also yields zero. A zero quotient factor makes the entire product zero.",
+      "clause": "gamma-product",
+      "conclusion": "The Gamma product is the K appearing in the printed equation (38) and in the real base of the asymptotically motivated bound.",
+      "definitions": "Each factor of the finite product has numerator Γ(a_i)Γ(b_i−σ) and denominator Γ(b_i)Γ(a_i−σ).",
+      "dependencies": "The frozen definition uses Mathlib Real.Gamma, real multiplication and division, and the finite product over Fin q.",
+      "hypotheses": "The target requires K>0 and positive a_i,b_i. The bound on σ is componentwise relative to a, and the positive product condition covers the domain of the real power of K.",
+      "nonvacuity": "The fixed upstream witness has all Gamma arguments positive and gives K=1, so the quotient and its real power are defined in the classical sense there.",
+      "quantifiers": "The product has one Gamma quotient for each i in Fin q, with the same real σ used in every factor.",
+      "scope_and_credit": "The quotient factors come from Karp and Sitnik’s printed (38). Equation (16) uses the reciprocal product as its leading coefficient on its domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty list is excluded by the sum. If σ=a_i, Γ(a_i−σ) has a pole and the separate K>0 premise excludes this endpoint from actual inputs.",
+      "clause": "parameter-difference-and-shape",
+      "conclusion": "The source’s positive-sum regime for the strict upper bound is the regime encoded by the two Lean premises.",
+      "definitions": "For nonempty finite lists, requiring σ≤a_i for all i expresses the same upper restriction as σ≤min_i a_i.",
+      "dependencies": "Lean uses finite real summation to encode the sum, and a quantified inequality over Fin q to avoid a partial minimum.",
+      "hypotheses": "The sum is strictly positive and σ is strictly positive. The upper inequality on σ is weak, and no componentwise order of a and b is required.",
+      "nonvacuity": "At the witness the differences are −1/2 and 1 and add to 1/2, while σ=1 is strictly below both a entries.",
+      "quantifiers": "The inequality on the sum is tested for every pair of parameter lists, and the weak upper restriction on σ holds at every index.",
+      "scope_and_credit": "Both parameter constraints are in the p. 14 introduction to (38). Theorems 2 and 4 concern the stronger componentwise parameter order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both x=0 and x=1 lie outside the frozen interval. At x=0 the series and proposed bound would both be one, so the strict direction would fail there.",
+      "clause": "disk-and-summability",
+      "conclusion": "These premises suffice to interpret the left side as a convergent series at the negative argument within the open unit disk.",
+      "definitions": "The symbol z denotes the argument of the same series defined in (1), and the upper-bound comparison substitutes z=−x.",
+      "dependencies": "The claim uses Mathlib Summable on the same term sequence that the hyper definition passes to tsum.",
+      "hypotheses": "Alongside the parameter premises, Lean assumes 0<x, x<1 and summability of the real sequence of terms at −x.",
+      "nonvacuity": "The parameter tuple used by UpperResult.result has x=1/2 and supplies the explicit summability premise at −1/2.",
+      "quantifiers": "The frozen target universally quantifies over each real x in the open interval (0,1) that meets the explicit summability premise.",
+      "scope_and_credit": "The domain combines the positive half-axis in Conjecture 2 with the convergence disk described after equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If any Gamma factor has a pole, the totalized quotient convention makes K zero. K=0 and K<0 are both excluded by the strict premise.",
+      "clause": "positive-gamma-and-real-power-domain",
+      "conclusion": "The denominator of the frozen upper bound is a positive real power, so the reciprocal is a real-number bound for the series.",
+      "definitions": "The real powers are K raised to 1/σ and the full base 1+xK^(1/σ) raised to σ. Each base is positive under the premises.",
+      "dependencies": "The correspondence uses Mathlib’s totalized Real.Gamma and field division for K and real exponentiation on the two bases.",
+      "hypotheses": "The frozen target combines K>0 with x>0 and σ>0. These inequalities give positive real bases and keep the exponent 1/σ defined.",
+      "nonvacuity": "The witness uses K=1, x=1/2 and σ=1. It gives strictly positive power bases and a finite upper expression of 2/3.",
+      "quantifiers": "For every choice of q,a,b,σ and x, K is determined by q,a,b and σ, and its strict positivity is a premise.",
+      "scope_and_credit": "The explicit positivity guard belongs to the frozen real-series specialization. Karp and Sitnik’s displayed Gamma expression supplies the product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen real power is well defined under the positivity conditions. At σ=1 the inner root disappears and the upper expression agrees with (38).",
+      "clause": "strict-upper-bound",
+      "conclusion": "Lean uses strictly less than, with H on the left and the reciprocal of (1+xK^(1/σ))^σ on the right.",
+      "definitions": "H is the real series sum at −x and K is the Gamma product. The inner exponent 1/σ applies to K and the outer exponent σ to the entire base.",
+      "dependencies": "The target imports Mathlib. The cited Solution imports the frozen Target and lifts UpperResult.result by unfolding the corresponding definitions.",
+      "hypotheses": "The comparison assumes the positive list and parameter conditions, 0<x<1, summability and K>0 from the frozen target.",
+      "nonvacuity": "The cited witness has H>2/3 and evaluates the frozen upper expression to 2/3. Its strict comparison contradicts the stated direction.",
+      "quantifiers": "The strict inequality is the consequent for all values of the universal binders meeting the displayed hypotheses.",
+      "scope_and_credit": "The authors pose the strict upper comparison in (38), and the frozen formula follows the leading coefficient in (16). The formal refutation is credited to TrureTuring contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At σ=1 both upper formulas coincide, including at the fixed interior x=1/2 witness. Thus the same witness also violates the printed formula.",
+      "clause": "source-scope-and-asymptotic-coefficient",
+      "conclusion": "The frozen proposition asks the strict upper comparison for the asymptotic-coefficient formula. The cited theorem proves its negation.",
+      "definitions": "The printed equation (38) has base 1+xK. The frozen base is 1+xK^(1/σ), whose reciprocal σ-power has leading coefficient K^(-1) where equation (16) applies.",
+      "dependencies": "The math comparison uses equations (1), (16) and (38) and the fixed UpperResult.claim and UpperResult.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "hypotheses": "The frozen disk and summability premises use (1), and K>0 selects the real-power domain. The comparison with (16) uses its stated asymptotic regime with σ strictly below the minimum a_i.",
+      "nonvacuity": "The cited q=2 witness meets the positive-sum and componentwise σ hypotheses with K=1, so the overlap with the printed conjecture is witnessed explicitly.",
+      "quantifiers": "The paper asks about positive x over its continued function. The frozen universals retain 0<x<1 for the real series and quantify over the admissible parameter lists.",
+      "scope_and_credit": "The question belongs to Karp and Sitnik’s arXiv v2, dated 11 November 2008 and published in 2009. The formal counterexample is a separate TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f268716ebfba7c8cb1dd2f2e54f9ee298821379b2f230299a9e43191fec8788e",
+  "repository": "lean4human/L4H-20261209-165052-9D8F-KarpSitnikConjecture2HypergeometricUpperBoundSeriesDisk",
+  "reviewer_operation": "site-review-udoyYby9qNrgxs4eaoXMmFw_Hex2vD0lecQkBT_nJ2k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives positive real lists and the rising factorial from (1), the real hypergeometric series, the Gamma product from (38), and the full set of list, sum, shape, argument, convergence and positivity premises. The clause map covers the strict comparison, the disk restriction, the use of the coefficient from (16) and the distinction from the printed (38). The proposition is the universally quantified upper bound, and the frozen proof obligation allows its proof or its negation. The fixed formal witness with σ=1 applies to both upper expressions at the same interior series point.",
+  "source_digest": "198bb5b9708ed2ed0ef929c2a56d784993f0cb33d7d544391b8c57c975dd88b7",
+  "target_id": "proposition"
+}

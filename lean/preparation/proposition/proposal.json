@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive real parameter lists $a=(a_1,\\ldots,a_q)$ and $b=(b_1,\\ldots,b_q)$, write $(t)_n$ for the rising factorial. For real $|z|<1$, set",
+      "id": "real-parameter-lists",
+      "lean_fragment": "  ∀ (q : ℕ) (a b : Fin q → ℝ) (σ x : ℝ),\n    (∀ i, 0 < a i) → (∀ i, 0 < b i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive real parameter lists $a=(a_1,\\ldots,a_q)$ and $b=(b_1,\\ldots,b_q)$, write $(t)_n$ for the rising factorial. For real $|z|<1$, set\n\n$$\nH(\\sigma,a,b;z)=\\sum_{n=0}^\\infty\n\\frac{(\\sigma)_n}{n!}\n\\frac{\\prod_{i=1}^q(a_i)_n}{\\prod_{i=1}^q(b_i)_n}z^n,\n\\qquad\nK=\\prod_{i=1}^q\\frac{\\Gamma(a_i)\\Gamma(b_i-\\sigma)}\n{\\Gamma(b_i)\\Gamma(a_i-\\sigma)}.\n$$",
+      "id": "hypergeometric-series",
+      "lean_fragment": "noncomputable def KarpSitnikLukeUpper.pochRatio {q : ℕ}\n    (a b : Fin q → ℝ) (n : ℕ) : ℝ :=\n  (∏ i, (ascPochhammer ℝ n).eval (a i)) /\n    ∏ i, (ascPochhammer ℝ n).eval (b i)\n\nnoncomputable def KarpSitnikLukeUpper.term {q : ℕ}\n    (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval σ * KarpSitnikLukeUpper.pochRatio a b n /\n    (n.factorial : ℝ) * z ^ n\n\nnoncomputable def KarpSitnikLukeUpper.hyper {q : ℕ}\n    (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) : ℝ :=\n  ∑' n, KarpSitnikLukeUpper.term σ a b z n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K=\\prod_{i=1}^q\\frac{\\Gamma(a_i)\\Gamma(b_i-\\sigma)}\n{\\Gamma(b_i)\\Gamma(a_i-\\sigma)}.",
+      "id": "gamma-product",
+      "lean_fragment": "noncomputable def KarpSitnikLukeUpper.gammaProduct {q : ℕ}\n    (σ : ℝ) (a b : Fin q → ℝ) : ℝ :=\n  ∏ i, Real.Gamma (a i) * Real.Gamma (b i - σ) /\n    (Real.Gamma (b i) * Real.Gamma (a i - σ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\sum_{i=1}^q(b_i-a_i)>0$, every $0<\\sigma\\le\\min_i a_i$",
+      "id": "parameter-difference-and-shape",
+      "lean_fragment": "0 < ∑ i, (b i - a i) →\n    0 < σ → (∀ i, σ ≤ a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $0<x<1$ for which the series at $z=-x$ converges",
+      "id": "disk-and-summability",
+      "lean_fragment": "0 < x → x < 1 →\n    Summable (KarpSitnikLukeUpper.term σ a b (-x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The requirement $K>0$ restricts the product of Gamma quotients to a positive value and makes the base of the real power positive with $x>0$. Lean's totalized Gamma function and division make $K=0$ if any factor in the Gamma product has a pole.",
+      "id": "positive-gamma-and-real-power-domain",
+      "lean_fragment": "0 < KarpSitnikLukeUpper.gammaProduct σ a b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH(\\sigma,a,b;-x)<\\frac{1}{\\bigl(1+xK^{1/\\sigma}\\bigr)^\\sigma}.\n$$",
+      "id": "strict-upper-bound",
+      "lean_fragment": "    KarpSitnikLukeUpper.hyper σ a b (-x) <\n      1 / (1 + x * (KarpSitnikLukeUpper.gammaProduct σ a b) ^ (1 / σ)) ^ σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 2 is posed for all $x>0$. The displayed denominator in (38) gives $1/(1+xK)^\\sigma$ as the bound. This target restricts to the series disk and uses the form with $K^{1/\\sigma}$, which gives the leading coefficient $K^{-1}$ in (16). At $\\sigma=1$ the two formulas agree.",
+      "id": "source-scope-and-asymptotic-coefficient",
+      "lean_fragment": "/-- The asymptotically motivated form of Conjecture 2 inside the series disk. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ) (a b : Fin q → ℝ) (σ x : ℝ),\n    (∀ i, 0 < a i) → (∀ i, 0 < b i) → 0 < ∑ i, (b i - a i) →\n    0 < σ → (∀ i, σ ≤ a i) → 0 < x → x < 1 →\n    Summable (KarpSitnikLukeUpper.term σ a b (-x)) →\n    0 < KarpSitnikLukeUpper.gammaProduct σ a b →\n    KarpSitnikLukeUpper.hyper σ a b (-x) <\n      1 / (1 + x * (KarpSitnikLukeUpper.gammaProduct σ a b) ^ (1 / σ)) ^ σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9167dd5378c0a230c7b36c0193ba436f46cfb8af",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives the real power-series proposition with explicit summability and positivity of the Gamma product. The fixed TrureTuring result determines its truth value by a counterexample.",
+      "credit": "D. Karp and S. M. Sitnik posed Conjecture 2 in arXiv:math/0703084v2. TrureTuring contributors supply the formal counterexample in the fixed UpperResult.result.",
+      "motivation": "The comparison tests whether positivity of the total parameter difference suffices for an upper bound with the leading coefficient from the hypergeometric asymptotic in (16).",
+      "statement": "For positive real parameter lists $a=(a_1,\\ldots,a_q)$ and $b=(b_1,\\ldots,b_q)$, write $(t)_n$ for the rising factorial. For real $|z|<1$, set\n\n$$\nH(\\sigma,a,b;z)=\\sum_{n=0}^\\infty\n\\frac{(\\sigma)_n}{n!}\n\\frac{\\prod_{i=1}^q(a_i)_n}{\\prod_{i=1}^q(b_i)_n}z^n,\n\\qquad\nK=\\prod_{i=1}^q\\frac{\\Gamma(a_i)\\Gamma(b_i-\\sigma)}\n{\\Gamma(b_i)\\Gamma(a_i-\\sigma)}.\n$$\n\nFor every pair of such lists with $\\sum_{i=1}^q(b_i-a_i)>0$, every $0<\\sigma\\le\\min_i a_i$, and every $0<x<1$ for which the series at $z=-x$ converges and $K>0$, is the following strict upper bound valid?\n\n$$\nH(\\sigma,a,b;-x)<\\frac{1}{\\bigl(1+xK^{1/\\sigma}\\bigr)^\\sigma}.\n$$",
+      "title": "Karp–Sitnik Conjecture 2 on a hypergeometric upper bound in the power-series disk"
+    },
+    "zh": {
+      "contribution": "形式化给出实幂级数圆盘内的命题，并显式要求可求和与 Gamma 乘积为正。固定的 TrureTuring 声明以一个满足条件的反例确定其真值。",
+      "credit": "猜想 2 由 D. Karp 和 S. M. Sitnik 在 arXiv:math/0703084v2 提出。形式化反例归功于 TrureTuring 贡献者的固定声明 UpperResult.result。",
+      "motivation": "该猜想检验参数差之和为正是否足以得到一个上界，使其首项渐近系数与超几何函数在式 (16) 中的系数一致。",
+      "statement": "设 $a=(a_1,\\ldots,a_q)$ 和 $b=(b_1,\\ldots,b_q)$ 为正实参数列，记 $(t)_n$ 为上升阶乘。对实数 $|z|<1$，定义\n\n$$\nH(\\sigma,a,b;z)=\\sum_{n=0}^\\infty\n\\frac{(\\sigma)_n}{n!}\n\\frac{\\prod_{i=1}^q(a_i)_n}{\\prod_{i=1}^q(b_i)_n}z^n,\n\\qquad\nK=\\prod_{i=1}^q\\frac{\\Gamma(a_i)\\Gamma(b_i-\\sigma)}\n{\\Gamma(b_i)\\Gamma(a_i-\\sigma)}.\n$$\n\n对任意满足 $\\sum_{i=1}^q(b_i-a_i)>0$ 的这类参数列、任意 $0<\\sigma\\le\\min_i a_i$，以及任意使 $z=-x$ 处的级数收敛且 $K>0$ 的 $0<x<1$，下列严格上界是否成立？\n\n$$\nH(\\sigma,a,b;-x)<\\frac{1}{\\bigl(1+xK^{1/\\sigma}\\bigr)^\\sigma}.\n$$",
+      "title": "Karp–Sitnik 猜想 2 在幂级数收敛圆盘内的广义超几何函数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165052-9D8F-KarpSitnikConjecture2HypergeometricUpperBoundSeriesDisk",
+  "review_scope": {
+    "boundary_cases": "The positive sum excludes q=0. The interval excludes x=0 and x=1. The condition K>0 excludes Gamma poles under the Lean totalization and gives a positive real-power base.",
+    "correspondence": {
+      "conclusion": "The real series sum at −x is asserted to be strictly less than the reciprocal of the σ-power of 1+xK^(1/σ).",
+      "correspondence": "The exact frozen README clauses are anchored to Lean bytes. The common list length, universal quantifiers, parameter inequalities, Gamma factors, summability and strict upper inequality correspond term by term.",
+      "definitions": "The four Lean definitions are the finite ratio of rising factorial products, the real series term, its infinite sum and the product of finite Gamma quotients.",
+      "hypotheses": "The lists have positive real entries and a strictly positive sum of differences. The premises further require positive σ bounded by each a_i, 0<x<1, summability and K>0.",
+      "reviewer": "site-review-udoyYby9qNrgxs4eaoXMmFw_Hex2vD0lecQkBT_nJ2k",
+      "scope": "The target is restricted to the real series disk and uses the leading-coefficient form motivated by (16). The paper’s printed (38) uses K directly for all positive x on its continuation domain.",
+      "source_statement": "The frozen README states the real series version of Karp and Sitnik’s Conjecture 2, p. 14, equation (38), using the definition in (1) and the coefficient motivated by (16)."
+    },
+    "dependencies": "The frozen Target imports Mathlib for the polynomial rising factorial, real Gamma, real powers and infinite sums. The solution separately pins the TrureTuring source of UpperResult.result.",
+    "domains": "The common length is natural, both lists have index type Fin q and real entries, and the variables σ, x and z are real in the frozen definitions and proposition.",
+    "nonvacuity": "The upstream instance q=2, a=(2,2), b=(3/2,3), σ=1 and x=1/2 meets all premises, with K=1 and a summable series at −1/2.",
+    "preparer": "site-publication-9167dd5378c0a230c7b36c0193ba436f46cfb8af",
+    "reviewer": "site-review-udoyYby9qNrgxs4eaoXMmFw_Hex2vD0lecQkBT_nJ2k",
+    "source_sha256": "198bb5b9708ed2ed0ef929c2a56d784993f0cb33d7d544391b8c57c975dd88b7",
+    "target_digest": "1ff32e55a9090b7e272d2e9167ed9cefa391fe202d61551380e24139f213f231"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "D. Karp",
+      "S. M. Sitnik"
+    ],
+    "locator": "arXiv:math/0703084v2, §5, Conjecture 2, equation (38), p. 14. The series is defined in (1), p. 1. The asymptotic coefficient is in (16), p. 5.",
+    "path": "README.md",
+    "prior_credit": "Karp and Sitnik posed the conjecture in the cited preprint. Their Theorems 2 and 4 give upper bounds under componentwise inequalities on the parameters. TrureTuring contributors refute the disk-restricted form with the asymptotic coefficient of (16) in D5.S3.Analytic.KarpSitnikLuke.UpperResult.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "9167dd5378c0a230c7b36c0193ba436f46cfb8af",
+    "sha256": "198bb5b9708ed2ed0ef929c2a56d784993f0cb33d7d544391b8c57c975dd88b7"
+  },
+  "source_digest": "198bb5b9708ed2ed0ef929c2a56d784993f0cb33d7d544391b8c57c975dd88b7",
+  "sources": {
+    "README.md": {
+      "sha256": "198bb5b9708ed2ed0ef929c2a56d784993f0cb33d7d544391b8c57c975dd88b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Polynomial\n\nnoncomputable def KarpSitnikLukeUpper.pochRatio {q : ℕ}\n    (a b : Fin q → ℝ) (n : ℕ) : ℝ :=\n  (∏ i, (ascPochhammer ℝ n).eval (a i)) /\n    ∏ i, (ascPochhammer ℝ n).eval (b i)\n\nnoncomputable def KarpSitnikLukeUpper.term {q : ℕ}\n    (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval σ * KarpSitnikLukeUpper.pochRatio a b n /\n    (n.factorial : ℝ) * z ^ n\n\nnoncomputable def KarpSitnikLukeUpper.hyper {q : ℕ}\n    (σ : ℝ) (a b : Fin q → ℝ) (z : ℝ) : ℝ :=\n  ∑' n, KarpSitnikLukeUpper.term σ a b z n\n\nnoncomputable def KarpSitnikLukeUpper.gammaProduct {q : ℕ}\n    (σ : ℝ) (a b : Fin q → ℝ) : ℝ :=\n  ∏ i, Real.Gamma (a i) * Real.Gamma (b i - σ) /\n    (Real.Gamma (b i) * Real.Gamma (a i - σ))\n\n/-- The asymptotically motivated form of Conjecture 2 inside the series disk. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q : ℕ) (a b : Fin q → ℝ) (σ x : ℝ),\n    (∀ i, 0 < a i) → (∀ i, 0 < b i) → 0 < ∑ i, (b i - a i) →\n    0 < σ → (∀ i, σ ≤ a i) → 0 < x → x < 1 →\n    Summable (KarpSitnikLukeUpper.term σ a b (-x)) →\n    0 < KarpSitnikLukeUpper.gammaProduct σ a b →\n    KarpSitnikLukeUpper.hyper σ a b (-x) <\n      1 / (1 + x * (KarpSitnikLukeUpper.gammaProduct σ a b) ^ (1 / σ)) ^ σ\n",
+    "state": "preparing",
+    "target_digest": "1ff32e55a9090b7e272d2e9167ed9cefa391fe202d61551380e24139f213f231"
+  },
+  "target_id": "proposition"
+}
