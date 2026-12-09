@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165052-9D8F-KarpSitnikConjecture2HypergeometricUpperBoundSeriesDisk",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive real parameter lists $a=(a_1,\\ldots,a_q)$ and $b=(b_1,\\ldots,b_q)$, write $(t)_n$ for the rising factorial. For real $|z|<1$, set\n\n$$\nH(\\sigma,a,b;z)=\\sum_{n=0}^\\infty\n\\frac{(\\sigma)_n}{n!}\n\\frac{\\prod_{i=1}^q(a_i)_n}{\\prod_{i=1}^q(b_i)_n}z^n,\n\\qquad\nK=\\prod_{i=1}^q\\frac{\\Gamma(a_i)\\Gamma(b_i-\\sigma)}\n{\\Gamma(b_i)\\Gamma(a_i-\\sigma)}.\n$$\n\nFor every pair of such lists with $\\sum_{i=1}^q(b_i-a_i)>0$, every $0<\\sigma\\le\\min_i a_i$, and every $0<x<1$ for which the series at $z=-x$ converges and $K>0$, is the following strict upper bound valid?\n\n$$\nH(\\sigma,a,b;-x)<\\frac{1}{\\bigl(1+xK^{1/\\sigma}\\bigr)^\\sigma}.\n$$",
+          "title": "Karp–Sitnik Conjecture 2 on a hypergeometric upper bound in the power-series disk",
+          "value": "The conjecture tests whether positivity of the sum of the parameter differences suffices for an upper bound with the leading asymptotic coefficient of the generalized hypergeometric function."
+        },
+        "zh": {
+          "statement": "设 $a=(a_1,\\ldots,a_q)$ 和 $b=(b_1,\\ldots,b_q)$ 为正实参数列，记 $(t)_n$ 为上升阶乘。对实数 $|z|<1$，定义\n\n$$\nH(\\sigma,a,b;z)=\\sum_{n=0}^\\infty\n\\frac{(\\sigma)_n}{n!}\n\\frac{\\prod_{i=1}^q(a_i)_n}{\\prod_{i=1}^q(b_i)_n}z^n,\n\\qquad\nK=\\prod_{i=1}^q\\frac{\\Gamma(a_i)\\Gamma(b_i-\\sigma)}\n{\\Gamma(b_i)\\Gamma(a_i-\\sigma)}.\n$$\n\n对任意满足 $\\sum_{i=1}^q(b_i-a_i)>0$ 的这类参数列、任意 $0<\\sigma\\le\\min_i a_i$，以及任意使 $z=-x$ 处的级数收敛且 $K>0$ 的 $0<x<1$，下列严格上界是否成立？\n\n$$\nH(\\sigma,a,b;-x)<\\frac{1}{\\bigl(1+xK^{1/\\sigma}\\bigr)^\\sigma}.\n$$",
+          "title": "Karp–Sitnik 猜想 2 在幂级数收敛圆盘内的广义超几何函数上界",
+          "value": "该猜想检验参数差之和为正是否足以推出一个上界，使其首项渐近系数与广义超几何函数一致。"
+        }
+      },
+      "source": {
+        "authors": [
+          "D. Karp",
+          "S. M. Sitnik"
+        ],
+        "locator": "arXiv:math/0703084v2, §5, Conjecture 2, equation (38), p. 14. The series is defined in (1), p. 1. The asymptotic coefficient is in (16), p. 5.",
+        "path": "README.md",
+        "prior_credit": "Karp and Sitnik posed the conjecture in the cited preprint. Their Theorems 2 and 4 give upper bounds under componentwise inequalities on the parameters. TrureTuring contributors refute the disk-restricted form with the asymptotic coefficient of (16) in D5.S3.Analytic.KarpSitnikLuke.UpperResult.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "9167dd5378c0a230c7b36c0193ba436f46cfb8af",
+        "sha256": "198bb5b9708ed2ed0ef929c2a56d784993f0cb33d7d544391b8c57c975dd88b7"
+      },
+      "state": "preparing",
+      "target_digest": "1ff32e55a9090b7e272d2e9167ed9cefa391fe202d61551380e24139f213f231"
+    }
+  }
 }
